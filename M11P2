@@ -1,0 +1,25 @@
+def compute_batting_average(hits, at_bats):
+    if at_bats == 0:
+        return 0
+    return hits / at_bats
+
+player_count = 0
+
+while True:
+    last_name = input("Enter player's last name: ")
+    hits = int(input("Enter number of hits: "))
+    at_bats = int(input("Enter number of at bats: "))
+
+    batting_avg = compute_batting_average(hits, at_bats)
+
+    print("Last Name:", last_name)
+    print("Batting Average:", round(batting_avg, 3))
+    print("---------------------------")
+
+    player_count += 1 
+
+    cont = input("Do you want to enter another player? (Y/N): ")
+    if cont.upper() != "Y":
+        break
+
+print("Number of players entered:", player_count)

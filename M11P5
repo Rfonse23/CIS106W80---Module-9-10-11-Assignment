@@ -1,0 +1,24 @@
+def compute_discount(qty, price, discount_rate):
+    total = qty * price
+    discount_amount = total * discount_rate
+    discounted_price = total - discount_amount
+
+    return discount_amount, discounted_price
+
+while True:
+    qty = float(input("Enter Quantity: "))
+    price = float(input("Enter price: "))
+    discount_rate = float(input("Enter discount rate (as decimal, e.g. 0.10): "))
+
+    discount_amount, final_price = compute_discount(qty, price, discount_rate)
+
+    print("Quantity:", qty)
+    print("Price:", price)
+    print("Discount Amount:", round(discount_amount, 2))
+    print("Discounted Price:", round(final_price, 2))
+    print("---------------------------")
+
+    cont = input("Do you want to continue? (Y/N): ")
+    if cont.upper() != "Y":
+        break
+    

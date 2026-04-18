@@ -1,0 +1,30 @@
+def computer_total(qty, price):
+    total = qty * price
+
+    # Apply 10% discount if over 10,000
+    if total > 10000:
+        total = total * 0.90
+
+    return total
+
+
+total_ext_price = 0
+
+while True:
+    qty = float(input("Enter quantity: "))
+    price = float(input("Enter price: "))
+
+    ext_price = computer_total(qty, price)
+
+    print("Quantity:", qty)
+    print("Unit Price:", price)
+    print("Extended Price:", ext_price)
+    print("---------------------------")
+
+    total_ext_price += ext_price
+
+    cont = input("Do you want to enter another item? (Y/N): ")
+    if cont.upper() != "Y":
+        break
+
+print("Total Extended Price for all items:", total_ext_price)
